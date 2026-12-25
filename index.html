@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stillroom</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#181716">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-view="notes">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <nav>
+      <div class="brand">
+        <img class="logo" src="logo.svg" alt="Logo">
+        <h2>Stillroom</h2>
+      </div>
+      <button class="close-btn">
+        ×
+      </button>
+    </nav>
+    <button class="sidebar-btns">▤ All notes</button>
+    <button class="sidebar-btns">☆ Favorites</button>
+    <span class="Notebook">
+      <h4>NOTEBOOKS</h4>
+      <button class="plus-icon">+</button>
+    </span>
+    <div class="categories">
+    </div>
+  </div>
+  <!-- Notes -->
+  <div class="notes-page">
+
+
+    <div class="All-notes-header">
+      <header class="notes-nav">
+        <button class="menu-btn">☰ </button>
+        <h4 class="page-title">All notes</h4>
+      </header>
+      <div class="selection-bar" hidden>
+        <button class="cancel-select">×</button>
+        <span class="selected-count"></span>
+        <button class="select-all">Select all</button>
+        <button class="delete-selected">Delete</button>
+      </div>
+      <input placeholder="Search notes..." type="search" name="search" id="search-bar">
+    </div>
+
+    <div class="notes">
+    </div>
+    <div class="note-count-list">
+      <h4>5 notes</h4>
+    </div>
+    <button class="new-note-btn">+ New note</button>
+  </div>
+  <!-- Editor -->
+  <div class="editor-page">
+
+    <div class="editor-header">
+      <button class="back-btn">← Back</button>
+      <div class="note-location">Note</div>
+      <div class="editor-actions">
+        <button class="favorite" aria-label="Favorite">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+        </button>
+        <button class="delete-note" aria-label="Delete note">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="writing">
+      <input placeholder="Note Title" class="note-title" type="text" name="title" id="note-title">
+      <hr>
+      <textarea class="write" placeholder="Start Writing..." ></textarea>
+    </div>
+    <footer class="editor-footer">
+      <span>0 Words</span>
+      <span>✓ Saved</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
