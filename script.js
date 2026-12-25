@@ -83,6 +83,25 @@ function onLongPress(element, action) {
   };
 }
 
+/* ---------- Popup in the app's own theme ---------- */
+const popup = document.createElement("dialog");
+popup.className = "popup";
+popup.innerHTML = '<form method="dialog"><p></p><div><button value="cancel" class="popup-cancel">Cancel</button><button value="ok" class="popup-ok"></button></div></form>';
+document.body.append(popup);
+window.addEventListener("popstate", () => popup.close());
+
+// Resolves to true when the OK button is pressed
+function showPopup(message, okText, canCancel = true) {
+  popup.querySelector("p").textContent = message;
+  popup.querySelector(".popup-ok").textContent = okText;
+  popup.querySelector(".popup-cancel").hidden = !canCancel;
+  popup.returnValue = "";
+  popup.showModal();
+  return new Promise((resolve) => {
+    popup.addEventListener("close", () => resolve(popup.returnValue === "ok"), { once: true });
+  });
+}
+
 /* ---------- Pages ---------- */
 // The phone's back button returns to the notes list
 function showPage(page) {
@@ -191,9 +210,9 @@ function clearSelection() {
   renderNotes();
 }
 
-function deleteNotes(ids) {
+async function deleteNotes(ids) {
   const message = ids.size === 1 ? "Delete this note?" : "Delete " + ids.size + " notes?";
-  if (!confirm(message)) return false;
+  if (!(await showPopup(message, "Delete"))) return false;
   notes = notes.filter((note) => !ids.has(note.id));
   if (ids.has(activeNoteId)) {
     activeNoteId = null;
@@ -211,8 +230,8 @@ $(".select-all").addEventListener("click", () => {
   renderNotes();
 });
 $(".delete-selected").addEventListener("click", () => deleteNotes(selected));
-$(".delete-note").addEventListener("click", () => {
-  if (activeNoteId !== null && deleteNotes(new Set([activeNoteId]))) showPage("notes");
+$(".delete-note").addEventListener("click", async () => {
+  if (activeNoteId !== null && await deleteNotes(new Set([activeNoteId]))) showPage("notes");
 });
 
 /* ---------- Editor ---------- */
@@ -332,7 +351,7 @@ function categoryInput(row, oldName) {
     const name = input.value.trim();
     const exists = categories.some((c) => c !== oldName && c.toLowerCase() === name.toLowerCase());
 
-    if (save && name && exists) alert("This category already exists.");
+    if (save && name && exists) showPopup("This category already exists.", "OK", false);
     else if (save && name) {
       if (oldName) {
         categories[categories.indexOf(oldName)] = name;
@@ -357,8 +376,8 @@ function categoryInput(row, oldName) {
   input.addEventListener("blur", () => finish(true));
 }
 
-function deleteCategory(name) {
-  if (!confirm('Delete "' + name + '"? Its notes will be kept.')) return;
+async function deleteCategory(name) {
+  if (!(await showPopup('Delete "' + name + '"? Its notes will be kept.', "Delete"))) return;
   categories = categories.filter((c) => c !== name);
   notes.forEach((note) => {
     if (note.category === name) note.category = "";

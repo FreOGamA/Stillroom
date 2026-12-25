@@ -354,3 +354,11 @@ body[data-view="editor"] .editor-page { display: flex; }
 
 /* Font saved inside the app so it looks the same on every device */
 @font-face { font-family: poppins; src: url("poppins.woff2") format("woff2"); font-display: swap; }
+
+/* Confirm popup */
+.popup { margin: auto; width: min(320px, 88vw); padding: 22px; background: #22201E; color: #eee7dc; border: 1px solid #403a34; border-radius: 14px; overflow-wrap: anywhere; }
+.popup::backdrop { background: rgba(0, 0, 0, 0.6); }
+.popup p { font-size: large; line-height: 1.5; margin-bottom: 20px; }
+.popup div { display: flex; justify-content: flex-end; gap: 10px; }
+.popup button { padding: 10px 18px; border-radius: 70px; font-weight: 700; border: 1px solid #403a34; background: transparent; color: #c9beb0; }
+.popup .popup-ok { background: #e8b68f; border-color: #e8b68f; color: #181716; }
